@@ -20,9 +20,16 @@ public class ShoppingCart {
     }
 
     public void updateQuantity(String name, int quantity) {
-        if (items.containsKey(name)) {
-            items.get(name).quantity = quantity;
+        if (!items.containsKey(name)){
+            return;
         }
+        if (quantity <= 0) {
+            items.remove(name);
+            return;
+        }
+
+        items.get(name).quantity = quantity;
+
     }
 
     public void applyDiscount(double discount){

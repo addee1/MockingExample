@@ -90,5 +90,18 @@ public class ShoppingCartTest {
 
         assertThat(cart.getTotalPrice()).isEqualTo(100.0);
     }
+    @Test
+    void shouldRemoveItemWhenQuantityIsSetToZero() {
+        ShoppingCart cart = new ShoppingCart();
+
+        cart.addItem("Apple", 10.0);
+        cart.updateQuantity("Apple", 0);
+
+        cart.updateQuantity("Apple", 1);
+
+        assertThat(cart.getTotalPrice()).isEqualTo(0.0);
+    }
+
+
 
 }
