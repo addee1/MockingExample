@@ -11,4 +11,14 @@ public class ShoppingCartTest {
         assertThat(cart.getTotalPrice()).isEqualTo(0.0);
 
     }
+
+    @Test
+    void shouldCalculateTotalPriceForSingleItem() {
+        ShoppingCart cart = new ShoppingCart();
+
+        cart.addItem("Apple", 10.0);
+
+        assertThat(cart.getTotalPrice()).isEqualTo(10.0);
+    }
+
 }
