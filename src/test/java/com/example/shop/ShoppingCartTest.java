@@ -102,6 +102,15 @@ public class ShoppingCartTest {
         assertThat(cart.getTotalPrice()).isEqualTo(0.0);
     }
 
+    @Test
+    void shouldNotAllowDiscountGreaterThanOne() {
+        ShoppingCart cart = new ShoppingCart();
+
+        cart.addItem("Apple", 100.0);
+        cart.applyDiscount(1.5); // 150 %
+
+        assertThat(cart.getTotalPrice()).isEqualTo(100.0);
+    }
 
 
 }

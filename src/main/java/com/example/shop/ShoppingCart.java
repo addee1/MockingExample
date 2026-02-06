@@ -33,7 +33,7 @@ public class ShoppingCart {
     }
 
     public void applyDiscount(double discount){
-        if (discount < 0) {
+        if (discount < 0 || discount > 1) {
             return;
         }
         this.discount = discount;
