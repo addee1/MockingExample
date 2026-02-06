@@ -90,6 +90,7 @@ public class ShoppingCartTest {
 
         assertThat(cart.getTotalPrice()).isEqualTo(100.0);
     }
+
     @Test
     void shouldRemoveItemWhenQuantityIsSetToZero() {
         ShoppingCart cart = new ShoppingCart();
@@ -110,6 +111,16 @@ public class ShoppingCartTest {
         cart.applyDiscount(1.5); // 150 %
 
         assertThat(cart.getTotalPrice()).isEqualTo(100.0);
+    }
+    @Test
+    void shouldApplyDiscountToTotalOfMultipleItems() {
+        ShoppingCart cart = new ShoppingCart();
+
+        cart.addItem("Apple", 50.0);
+        cart.addItem("Banana", 50.0);
+        cart.applyDiscount(0.10); // 10 %
+
+        assertThat(cart.getTotalPrice()).isEqualTo(90.0);
     }
 
 
