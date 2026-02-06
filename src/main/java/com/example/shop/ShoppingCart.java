@@ -26,6 +26,9 @@ public class ShoppingCart {
     }
 
     public void applyDiscount(double discount){
+        if (discount < 0) {
+            return;
+        }
         this.discount = discount;
     }
 

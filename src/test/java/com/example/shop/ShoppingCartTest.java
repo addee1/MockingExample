@@ -81,5 +81,14 @@ public class ShoppingCartTest {
         assertThat(cart.getTotalPrice()).isEqualTo(0.0);
     }
 
+    @Test
+    void shouldNotAllowNegativeDiscount() {
+        ShoppingCart cart = new ShoppingCart();
+
+        cart.addItem("Apple", 100.0);
+        cart.applyDiscount(-0.10);
+
+        assertThat(cart.getTotalPrice()).isEqualTo(100.0);
+    }
 
 }
