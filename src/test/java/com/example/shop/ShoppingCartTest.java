@@ -40,5 +40,16 @@ public class ShoppingCartTest {
         assertThat(cart.getTotalPrice()).isEqualTo(30.0);
     }
 
+    @Test
+    void shouldRemoveItemFromCart() {
+        ShoppingCart cart = new ShoppingCart();
+
+        cart.addItem("Apple", 10.0);
+        cart.addItem("Banana", 5.0);
+
+        cart.removeItem("Apple");
+
+        assertThat(cart.getTotalPrice()).isEqualTo(5.0);
+    }
 
 }

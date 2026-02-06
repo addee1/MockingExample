@@ -23,6 +23,11 @@ public class ShoppingCart {
         }
     }
 
+    public void removeItem(String name) {
+        items.remove(name);
+    }
+
+
     private static class Item {
         double price;
         int quantity;
