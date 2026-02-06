@@ -21,4 +21,15 @@ public class ShoppingCartTest {
         assertThat(cart.getTotalPrice()).isEqualTo(10.0);
     }
 
+    @Test
+    void shouldIncreaseTotalPriceWhenSameItemIsAddedTwice() {
+        ShoppingCart cart = new ShoppingCart();
+
+        cart.addItem("Apple", 10.0);
+        cart.addItem("Apple", 10.0);
+
+        assertThat(cart.getTotalPrice()).isEqualTo(20.0);
+    }
+
+
 }
