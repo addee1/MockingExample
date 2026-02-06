@@ -72,4 +72,14 @@ public class ShoppingCartTest {
         assertThat(cart.getTotalPrice()).isEqualTo(90.0);
     }
 
+    @Test
+    void shouldReturnZeroWhenDiscountAppliedToEmptyCart() {
+        ShoppingCart cart = new ShoppingCart();
+
+        cart.applyDiscount(0.10);
+
+        assertThat(cart.getTotalPrice()).isEqualTo(0.0);
+    }
+
+
 }
