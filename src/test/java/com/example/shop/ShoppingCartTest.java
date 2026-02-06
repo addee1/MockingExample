@@ -52,4 +52,15 @@ public class ShoppingCartTest {
         assertThat(cart.getTotalPrice()).isEqualTo(5.0);
     }
 
+    @Test
+    void shouldDoNothingWhenRemovingNonExistingItem() {
+        ShoppingCart cart = new ShoppingCart();
+
+        cart.addItem("Apple", 10.0);
+        cart.removeItem("Banana"); // finns inte i kundvagnenn
+
+        assertThat(cart.getTotalPrice()).isEqualTo(10.0);
+    }
+
+
 }
