@@ -5,6 +5,7 @@ import java.util.Map;
 public class ShoppingCart {
     //private double totalPrice = 0.0;
     private final Map<String, Item> items = new HashMap<>();
+    private double discount = 0.0;
 
     public void addItem(String name, double price) {
         items.putIfAbsent(name, new Item(price, 0));
@@ -12,15 +13,20 @@ public class ShoppingCart {
     }
 
     public double getTotalPrice(){
-        return items.values().stream()
+        double total = items.values().stream()
                 .mapToDouble(item -> item.price * item.quantity)
                 .sum();
+        return total * (1 - discount);
     }
 
     public void updateQuantity(String name, int quantity) {
         if (items.containsKey(name)) {
             items.get(name).quantity = quantity;
         }
+    }
+
+    public void applyDiscount(double discount){
+        this.discount = discount;
     }
 
     public void removeItem(String name) {

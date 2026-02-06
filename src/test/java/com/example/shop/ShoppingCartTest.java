@@ -62,5 +62,14 @@ public class ShoppingCartTest {
         assertThat(cart.getTotalPrice()).isEqualTo(10.0);
     }
 
+    @Test
+    void shouldApplyPercentageDiscountToTotalPrice() {
+        ShoppingCart cart = new ShoppingCart();
+
+        cart.addItem("Apple", 100.0);
+        cart.applyDiscount(0.10); // 10 %
+
+        assertThat(cart.getTotalPrice()).isEqualTo(90.0);
+    }
 
 }
